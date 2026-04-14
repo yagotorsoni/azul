@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUV — Direção A: Signal Blue</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #08080D;
+  --surface:   #0F0F18;
+  --surface-2: #16161F;
+  --surface-3: #1E1E2A;
+  --blue:      #0055FF;
+  --blue-bright:#3380FF;
+  --blue-dim:  rgba(0,85,255,0.15);
+  --blue-glow: rgba(0,85,255,0.35);
+  --white:     #FFFFFF;
+  --off:       #E8E8F0;
+  --off-60:    rgba(232,232,240,0.6);
+  --off-30:    rgba(232,232,240,0.3);
+  --off-10:    rgba(232,232,240,0.07);
+  --gray:      #5A5A72;
+  --border:    rgba(232,232,240,0.07);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+/* ── COVER ───────────────────────────── */
+.cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 44px 64px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Scan-line texture */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,85,255,0.012) 3px,
+    rgba(0,85,255,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-glow {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0,85,255,0.2) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cover-glow-2 {
+  position: absolute;
+  top: -10%;
+  right: -15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0,85,255,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cover-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--white);
+}
+
+.nav-logo .dot { color: var(--blue); }
+
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.nav-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--blue);
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* Hero */
+.cover-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-direction-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.cover-direction-tag .tag-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.cover-direction-tag .tag-line {
+  width: 40px;
+  height: 1px;
+  background: var(--blue);
+}
+
+.cover-hero-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(80px, 15vw, 200px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+}
+
+/* Blue outline text effect on "SIGNAL" */
+.cover-hero-text .outline {
+  -webkit-text-stroke: 2px var(--blue);
+  color: transparent;
+}
+
+.cover-hero-text .filled {
+  color: var(--white);
+}
+
+.cover-sub {
+  margin-top: 40px;
+  max-width: 500px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--off-60);
+}
+
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+
+.cover-footer-stat { }
+.footer-stat-label {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+.footer-stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+/* ── SECTION SYSTEM ──────────────────── */
+.section { padding: 80px 64px; }
+.divider { border: none; border-top: 1px solid var(--border); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 40px;
+}
+
+.chip::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--blue);
+  display: inline-block;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.section-body {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--off-60);
+  max-width: 580px;
+  margin-bottom: 56px;
+}
+
+/* ── PALETTE ─────────────────────────── */
+.palette-section { background: var(--surface); }
+
+.palette-main {
+  display: flex;
+  height: 300px;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.p-swatch {
+  flex: 1;
+  transition: flex 0.5s cubic-bezier(.25,1,.5,1);
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-swatch:hover { flex: 3; }
+
+.p-swatch-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.p-swatch-hex {
+  font-size: 10px;
+  font-family: monospace;
+  opacity: 0.5;
+}
+
+.p-swatch-role {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-top: 4px;
+}
+
+.s-bg { background: #08080D; }
+.s-surf { background: #0F0F18; }
+.s-s2 { background: #16161F; }
+.s-blue { background: #0055FF; }
+.s-bright { background: #3380FF; }
+.s-white { background: #FFFFFF; }
+
+.light-on-dark { color: #fff; }
+.dark-on-light { color: #0A0A0A; }
+
+/* ── LOGO ────────────────────────────── */
+.logo-section { background: var(--bg); }
+
+.logo-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.logo-box {
+  padding: 64px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lb-dark { background: var(--surface); }
+.lb-blue { background: var(--blue); }
+.lb-light { background: var(--off); }
+.lb-black { background: #000000; }
+
+.lb-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0,85,255,0.25) 0%, transparent 70%);
+}
+
+.logo-wordmark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+.wm-xl { font-size: 96px; }
+.wm-lg { font-size: 64px; }
+.wm-md { font-size: 48px; }
+
+.wm-white { color: var(--white); }
+.wm-blue { color: var(--blue); }
+.wm-dark { color: #08080D; }
+.wm-outline {
+  -webkit-text-stroke: 3px var(--white);
+  color: transparent;
+}
+
+.wm-outline-blue {
+  -webkit-text-stroke: 3px var(--blue);
+  color: transparent;
+}
+
+.logo-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.lt-white { color: rgba(255,255,255,0.5); }
+.lt-blue { color: var(--blue); }
+.lt-blue-on-blue { color: rgba(255,255,255,0.6); }
+.lt-dark { color: rgba(10,10,10,0.4); }
+
+/* Logo experimental — stacked */
+.logo-stacked-experimental {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.ls-top {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 80px;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.ls-bottom {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+/* ── TYPOGRAPHY ──────────────────────── */
+.type-section { background: var(--surface); }
+
+.type-contrast-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 56px;
+}
+
+.tc-card {
+  background: var(--surface-2);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tc-card-blue {
+  background: var(--blue);
+}
+
+.tc-card-white {
+  background: var(--white);
+}
+
+.tc-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.tc-eyebrow-blue { color: var(--blue); }
+.tc-eyebrow-white { color: rgba(255,255,255,0.6); }
+.tc-eyebrow-dark { color: rgba(0,85,255,0.7); }
+
+.tc-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 60px);
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.tc-hl-white { color: var(--white); }
+.tc-hl-white-out {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+.tc-hl-dark { color: #0A0A0A; }
+.tc-hl-blue { color: var(--blue); }
+.tc-hl-blue-out {
+  -webkit-text-stroke: 2px var(--blue);
+  color: transparent;
+}
+
+.tc-body {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.tc-body-light { color: var(--off-60); }
+.tc-body-white { color: rgba(255,255,255,0.7); }
+.tc-body-dark { color: rgba(10,10,10,0.6); }
+
+/* Barlow showcase */
+.barlow-showcase {
+  margin-top: 2px;
+  background: var(--surface-2);
+  padding: 48px 40px;
+}
+
+.bs-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bs-weight {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.bs-sample {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ── COMPS / SOCIAL POSTS ────────────── */
+.comps-section { background: var(--bg); }
+
+.comps-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 56px;
+}
+
+/* Post 1: Conquest — full bleed type */
+.post {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.post-sq { width: 300px; height: 300px; }
+.post-rect { width: 300px; height: 400px; }
+.post-wide { width: 560px; height: 300px; }
+
+/* Conquest — big type energy */
+.p-conquest {
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.p-conquest::before {
+  content: 'ACE\AMACHINE';
+  white-space: pre;
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 110px;
+  line-height: 0.85;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.12);
+  color: transparent;
+  top: -10px;
+  left: -8px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.p-conquest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.p-conquest-live-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+.p-conquest-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.p-conquest-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 4px;
+}
+
+.p-conquest-sub {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+
+.p-conquest-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.p-conquest-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Post 2: dark with blue stats */
+.p-stats {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-stats::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,85,255,0.2) 0%, transparent 70%);
+}
+
+.p-stats-eyebrow {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 6px;
+}
+
+.p-stats-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 42px;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.p-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.p-stat-item {
+  background: var(--surface-3);
+  padding: 12px;
+  border-left: 2px solid transparent;
+}
+
+.p-stat-item.accent { border-left-color: var(--blue); }
+
+.p-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.p-stat-num.blue { color: var(--blue-bright); }
+
+.p-stat-lbl {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+.p-stats-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.p-stats-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--off-30);
+}
+
+.p-stats-date {
+  font-size: 8px;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+}
+
+/* Post 3: Duelo — dark + blue border treatment */
+.p-duel {
+  background: var(--bg);
+  border: 1px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.p-duel-top {
+  background: var(--blue);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.p-duel-tag {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+.p-duel-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+.p-duel-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.p-duel-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.p-duel-vs-row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.p-duel-player {
+  flex: 1;
+  background: var(--surface-2);
+  padding: 12px;
+}
+
+.p-duel-player.challenger { border-top: 2px solid var(--blue); }
+
+.p-dp-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.p-dp-rank {
+  font-size: 8px;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+}
+
+.p-dp-pts {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--blue-bright);
+  margin-top: 6px;
+  line-height: 1;
+}
+
+.p-duel-vs-sep {
+  background: var(--blue);
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.p-duel-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.p-duel-arena { font-size: 8px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Story */
+.story-container {
+  width: 180px;
+  height: 320px;
+  background: var(--bg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-header-bar {
+  display: flex;
+  gap: 3px;
+  padding: 10px 12px 0;
+}
+
+.sb { flex: 1; height: 2px; background: rgba(255,255,255,0.2); border-radius: 99px; }
+.sb.f { background: var(--blue); }
+
+.story-acc-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px 0;
+}
+
+.s-acc-icon {
+  width: 24px; height: 24px;
+  background: var(--blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.s-acc-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+.s-acc-name { font-size: 9px; font-weight: 600; color: var(--white); }
+
+.story-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  position: relative;
+}
+
+.story-glow {
+  position: absolute;
+  top: 30%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,85,255,0.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.story-big-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--blue);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.story-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--white);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.story-sub {
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--off-60);
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.story-badge {
+  background: var(--blue);
+  color: var(--white);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.story-footer {
+  padding: 8px 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.story-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--off-30);
+}
+
+.story-tag-label {
+  font-size: 7px;
+  color: var(--gray);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── APP PHONE MINI ───────────────────── */
+.phone-mini {
+  width: 200px;
+  height: 400px;
+  background: var(--bg);
+  border-radius: 32px;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.phone-mini-notch {
+  width: 70px; height: 20px;
+  background: var(--bg);
+  border-radius: 0 0 14px 14px;
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-top: none;
+}
+
+.pm-screen {
+  height: 100%;
+  padding: 28px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pm-greeting {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.pm-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+
+.pm-rank {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--blue-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pm-stats-row {
+  display: flex;
+  gap: 4px;
+}
+
+.pm-stat {
+  flex: 1;
+  background: var(--surface-2);
+  padding: 8px 6px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.pm-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--blue-bright);
+  line-height: 1;
+}
+
+.pm-stat-lbl {
+  font-size: 6px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 1px;
+}
+
+.pm-live {
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid rgba(0,85,255,0.3);
+  padding: 10px;
+}
+
+.pm-live-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 8px;
+}
+
+.pm-live-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.pm-score-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.pm-player-name {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--off-60);
+  text-align: center;
+}
+
+.pm-player-score {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: var(--white);
+  line-height: 1;
+  text-align: center;
+}
+
+.pm-player-score.lead { color: var(--blue-bright); }
+
+.pm-nav {
+  display: flex;
+  margin-top: auto;
+  background: var(--surface);
+  margin: 0 -14px;
+  padding: 8px 14px 4px;
+  border-top: 1px solid var(--border);
+}
+
+.pm-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pm-nav-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.pm-nav-item.active .pm-nav-dot { background: var(--blue); }
+
+.pm-nav-lbl {
+  font-size: 6px;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.pm-nav-item.active .pm-nav-lbl { color: var(--blue-bright); }
+
+/* ── CLOSING ─────────────────────────── */
+.closing {
+  background: var(--blue);
+  padding: 120px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing::before {
+  content: 'SIGNAL';
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 280px;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.1);
+  color: transparent;
+  letter-spacing: -0.02em;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.closing-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.closing-mark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(80px, 14vw, 160px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.closing-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  position: relative;
+}
+
+/* ── RESPONSIVE ──────────────────────── */
+@media (max-width: 900px) {
+  .section { padding: 60px 32px; }
+  .cover { padding: 40px 32px; }
+  .logo-showcase { grid-template-columns: 1fr; }
+  .type-contrast-demo { grid-template-columns: 1fr; }
+  .comps-grid { flex-direction: column; }
+  .post-wide { width: 100%; }
+  .post-sq, .post-rect { width: 100%; height: auto; aspect-ratio: 1; }
+  .post-rect { aspect-ratio: 3/4; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════ -->
+<div class="cover">
+  <div class="cover-glow"></div>
+  <div class="cover-glow-2"></div>
+
+  <nav class="cover-nav">
+    <span class="nav-logo">MUV<span class="dot">.</span></span>
+    <span class="nav-label">Direção Visual A</span>
+    <span class="nav-tag"><span style="width:5px;height:5px;border-radius:50%;background:var(--blue);"></span>Signal Blue</span>
+  </nav>
+
+  <div class="cover-body">
+    <div class="cover-direction-tag">
+      <span class="tag-line"></span>
+      <span class="tag-text">Dark Evolution — Gen Z Cut</span>
+    </div>
+    <div class="cover-hero-text">
+      <div class="filled">VOCÊ</div>
+      <div class="outline">É O</div>
+      <div class="filled">JOGO.</div>
+    </div>
+    <p class="cover-sub">
+      A base dark permanece. O azul elétrico entra como sinal — agressivo, técnico, impossível de ignorar. Menos premium silencioso, mais street meets tech.
+    </p>
+  </div>
+
+  <footer class="cover-footer">
+    <div class="cover-footer-stat">
+      <p class="footer-stat-label">Família Tipográfica</p>
+      <p class="footer-stat-val">Barlow Condensed 900</p>
+    </div>
+    <div class="cover-footer-stat">
+      <p class="footer-stat-label">Accent Color</p>
+      <p class="footer-stat-val" style="color: var(--blue-bright);">#0055FF Electric</p>
+    </div>
+    <div class="cover-footer-stat">
+      <p class="footer-stat-label">Referência</p>
+      <p class="footer-stat-val">Corteiz · Nike SB · Guday</p>
+    </div>
+  </footer>
+</div>
+
+<hr class="divider">
+
+<!-- ══ PALETTE ════════════════════════ -->
+<section class="section palette-section">
+  <p class="chip">01 — Paleta</p>
+  <h2 class="section-title">Signal Blue System</h2>
+  <p class="section-body">O azul elétrico substitui o laranja como sinal. Mais frio, mais técnico, mais digital. O azul é a cor da velocidade dos dados — e da quadra à noite.</p>
+
+  <div class="palette-main">
+    <div class="p-swatch s-bg light-on-dark">
+      <p class="p-swatch-name">MUV Black</p>
+      <p class="p-swatch-hex">#08080D</p>
+      <p class="p-swatch-role">Background</p>
+    </div>
+    <div class="p-swatch s-surf light-on-dark">
+      <p class="p-swatch-name">Surface</p>
+      <p class="p-swatch-hex">#0F0F18</p>
+      <p class="p-swatch-role">Cards</p>
+    </div>
+    <div class="p-swatch s-s2 light-on-dark">
+      <p class="p-swatch-name">Surface 2</p>
+      <p class="p-swatch-hex">#16161F</p>
+      <p class="p-swatch-role">Elevated</p>
+    </div>
+    <div class="p-swatch s-blue light-on-dark">
+      <p class="p-swatch-name">Signal Blue</p>
+      <p class="p-swatch-hex">#0055FF</p>
+      <p class="p-swatch-role">Primary Accent</p>
+    </div>
+    <div class="p-swatch s-bright light-on-dark">
+      <p class="p-swatch-name">Electric</p>
+      <p class="p-swatch-hex">#3380FF</p>
+      <p class="p-swatch-role">UI / Hover</p>
+    </div>
+    <div class="p-swatch s-white dark-on-light">
+      <p class="p-swatch-name">White</p>
+      <p class="p-swatch-hex">#FFFFFF</p>
+      <p class="p-swatch-role">Text / Contrast</p>
+    </div>
+  </div>
+
+  <!-- Two-tone usage demo -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:2px; margin-top:2px;">
+    <div style="background:var(--surface-3); padding:32px 28px;">
+      <p style="font-size:9px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:var(--gray); margin-bottom:16px;">Dark dominante (80%)</p>
+      <div style="height:6px; background:linear-gradient(90deg, var(--bg) 0%, var(--surface) 100%); border-radius:99px; margin-bottom:12px;"></div>
+      <p style="font-size:12px; font-weight:300; color:var(--off-60);">Fundos sempre escuros. O azul é o ponto de luz — use com parcimônia para manter o impacto.</p>
+    </div>
+    <div style="background:var(--blue); padding:32px 28px;">
+      <p style="font-size:9px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:16px;">Azul elétrico (15%)</p>
+      <div style="height:6px; background:rgba(255,255,255,0.3); border-radius:99px; margin-bottom:12px;"></div>
+      <p style="font-size:12px; font-weight:300; color:rgba(255,255,255,0.8);">CTAs, conquistas, destaques, tagline. O azul é o sinal — quando aparece, você vê.</p>
+    </div>
+    <div style="background:var(--surface-3); padding:32px 28px;">
+      <p style="font-size:9px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:var(--gray); margin-bottom:16px;">White puro (5%)</p>
+      <div style="height:6px; background:rgba(255,255,255,0.15); border-radius:99px; margin-bottom:12px;"></div>
+      <p style="font-size:12px; font-weight:300; color:var(--off-60);">Títulos de máximo contraste e elementos outline. Nunca como fundo dominante.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ LOGO ═══════════════════════════ -->
+<section class="section logo-section">
+  <p class="chip">02 — Logo</p>
+  <h2 class="section-title">Wordmark Treatments</h2>
+  <p class="section-body">Barlow Condensed Black substitui Bebas Neue. Mais agressivo, mais Gen Z — a forma das letras tem tensão. O outline é a variação de impacto máximo.</p>
+
+  <div class="logo-showcase">
+    <div class="logo-box lb-dark lb-glow">
+      <div class="logo-stacked-experimental" style="color: var(--white);">
+        <p class="ls-top wm-white" style="font-size:80px; font-family:'Barlow Condensed',sans-serif; font-weight:900; letter-spacing:-0.01em; text-transform:uppercase; line-height:0.9;">MUV</p>
+        <p class="ls-bottom" style="border-color:var(--blue); color:var(--blue); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:9px; letter-spacing:0.35em; text-transform:uppercase;">Move · Track · Evolve</p>
+      </div>
+    </div>
+    <div class="logo-box lb-blue">
+      <div class="logo-stacked-experimental">
+        <p class="ls-top" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:80px; letter-spacing:-0.01em; text-transform:uppercase; line-height:0.9; -webkit-text-stroke:2px rgba(255,255,255,0.7); color:transparent;">MUV</p>
+        <p class="ls-bottom" style="border-color:rgba(255,255,255,0.5); color:rgba(255,255,255,0.7); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:9px; letter-spacing:0.35em; text-transform:uppercase;">Move · Track · Evolve</p>
+      </div>
+    </div>
+    <div class="logo-box lb-light">
+      <div class="logo-stacked-experimental">
+        <p class="ls-top" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:80px; letter-spacing:-0.01em; text-transform:uppercase; line-height:0.9; color:#0A0A0A;">MUV</p>
+        <p class="ls-bottom" style="border-color:var(--blue); color:var(--blue); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:9px; letter-spacing:0.35em; text-transform:uppercase;">Move · Track · Evolve</p>
+      </div>
+    </div>
+    <div class="logo-box lb-black">
+      <div class="logo-stacked-experimental">
+        <p class="ls-top" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:80px; letter-spacing:-0.01em; text-transform:uppercase; line-height:0.9; -webkit-text-stroke:2px var(--blue); color:transparent;">MUV</p>
+        <p class="ls-bottom" style="border-color:rgba(0,85,255,0.5); color:rgba(0,85,255,0.8); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:9px; letter-spacing:0.35em; text-transform:uppercase;">Move · Track · Evolve</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barlow Condensed showcase -->
+  <div class="barlow-showcase">
+    <p style="font-size:9px; font-weight:700; letter-spacing:0.3em; text-transform:uppercase; color:var(--gray); margin-bottom:24px;">Barlow Condensed — Família Completa</p>
+    <div class="bs-row">
+      <p class="bs-weight">900 Black</p>
+      <p class="bs-sample" style="font-weight:900; font-size:36px;">VOCÊ É O JOGO</p>
+    </div>
+    <div class="bs-row">
+      <p class="bs-weight">800 ExtraBold</p>
+      <p class="bs-sample" style="font-weight:800; font-size:28px;">500 PONTOS MARCADOS</p>
+    </div>
+    <div class="bs-row">
+      <p class="bs-weight">700 Bold</p>
+      <p class="bs-sample" style="font-weight:700; font-size:22px;">ACE MACHINE · DESBLOQUEADO</p>
+    </div>
+    <div class="bs-row">
+      <p class="bs-weight">700 Italic</p>
+      <p class="bs-sample" style="font-weight:700; font-style:italic; font-size:22px;">MOVE. TRACK. EVOLVE.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TYPOGRAPHY IN USE ══════════════ -->
+<section class="section type-section">
+  <p class="chip">03 — Tipografia</p>
+  <h2 class="section-title">Contraste & Tensão</h2>
+  <p class="section-body">A diferença para a direção anterior: tipo mais comprimido, mais agressivo, usa outline para criar profundidade visual. O texto É o design.</p>
+
+  <div class="type-contrast-demo">
+    <div class="tc-card" style="background:var(--surface-2);">
+      <p class="tc-eyebrow tc-eyebrow-blue">Conquista</p>
+      <p class="tc-headline tc-hl-white">ACE<br><span class="tc-hl-blue-out" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:inherit;-webkit-text-stroke:2px var(--blue-bright);color:transparent;">MACHINE</span></p>
+      <p class="tc-body tc-body-light">50 aces marcados. Top 5% da comunidade. Isso não é sorte.</p>
+    </div>
+    <div class="tc-card tc-card-blue">
+      <p class="tc-eyebrow tc-eyebrow-white">Ranking</p>
+      <p class="tc-headline tc-hl-white-out" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(36px,5vw,60px);text-transform:uppercase;line-height:0.95;-webkit-text-stroke:2px rgba(255,255,255,0.8);color:transparent;margin-bottom:12px;">RANK<br>#47</p>
+      <p class="tc-body tc-body-white">Beach Tennis · Rio de Janeiro<br>847 pontos · Setembro 2026</p>
+    </div>
+    <div class="tc-card tc-card-white">
+      <p class="tc-eyebrow tc-eyebrow-dark">App · Screen</p>
+      <p class="tc-headline tc-hl-blue" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(36px,5vw,60px);text-transform:uppercase;line-height:0.95;letter-spacing:-0.01em;margin-bottom:12px;">SEU MELHOR MÊS.</p>
+      <p class="tc-body tc-body-dark">847 pts · 14h em quadra · 11 vitórias. O que outubro tem a responder?</p>
+    </div>
+    <div class="tc-card" style="background:var(--bg); border: 1px solid var(--blue);">
+      <p class="tc-eyebrow" style="color:var(--blue);">Duelo</p>
+      <p class="tc-headline" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(36px,5vw,60px);text-transform:uppercase;line-height:0.95;letter-spacing:-0.01em;margin-bottom:12px; color:var(--white);">VOCÊ FOI<br>DESAFIADO.</p>
+      <p class="tc-body tc-body-light">João Duarte · #41 · 892 pts. Arena São Conrado · Amanhã 19h.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SOCIAL COMPS ═══════════════════ -->
+<section class="section comps-section">
+  <p class="chip">04 — Social & App</p>
+  <h2 class="section-title">A Marca em Movimento</h2>
+  <p class="section-body">Como a direção Signal Blue aparece no feed, nos stories e no app. Mais agressiva, mais imediata, mais Gen Z.</p>
+
+  <div class="comps-grid">
+
+    <!-- Post conquista -->
+    <div>
+      <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gray); margin-bottom:10px;">Feed · Conquista</p>
+      <div class="post post-sq p-conquest">
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <p style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:160px; line-height:0.85; -webkit-text-stroke:1.5px rgba(255,255,255,0.1); color:transparent; letter-spacing:-0.02em; text-transform:uppercase; pointer-events:none; user-select:none; white-space:nowrap;">50</p>
+        </div>
+        <div style="position:relative; z-index:1;">
+          <div class="p-conquest-badge">
+            <div class="p-conquest-live-dot"></div>
+            Conquista
+          </div>
+          <p class="p-conquest-label">Aces Marcados</p>
+          <p class="p-conquest-num">50</p>
+          <p class="p-conquest-sub">Top 5% da comunidade MUV · Beach Tennis RJ</p>
+          <div class="p-conquest-footer">
+            <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.5);">ACE MACHINE</p>
+            <p class="p-conquest-logo">MUV</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post stats -->
+    <div>
+      <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gray); margin-bottom:10px;">Feed · Resumo</p>
+      <div class="post post-sq p-stats">
+        <div class="p-stats-eyebrow">◆ Setembro · Felipe R.</div>
+        <p class="p-stats-headline">Seu melhor<br>mês até agora.</p>
+        <div class="p-stats-grid">
+          <div class="p-stat-item accent">
+            <p class="p-stat-num blue">847</p>
+            <p class="p-stat-lbl">Pontos</p>
+          </div>
+          <div class="p-stat-item">
+            <p class="p-stat-num">14h</p>
+            <p class="p-stat-lbl">Em Quadra</p>
+          </div>
+          <div class="p-stat-item">
+            <p class="p-stat-num">11</p>
+            <p class="p-stat-lbl">Vitórias</p>
+          </div>
+          <div class="p-stat-item accent">
+            <p class="p-stat-num blue">#47</p>
+            <p class="p-stat-lbl">Rank RJ</p>
+          </div>
+        </div>
+        <div class="p-stats-footer">
+          <p class="p-stats-date">Set 2026</p>
+          <p class="p-stats-logo">MUV</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post duelo -->
+    <div>
+      <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gray); margin-bottom:10px;">Feed · Duelo</p>
+      <div class="post post-sq p-duel">
+        <div class="p-duel-top">
+          <p class="p-duel-tag">◆ Duelo Recebido</p>
+          <p class="p-duel-logo">MUV</p>
+        </div>
+        <div class="p-duel-body">
+          <p class="p-duel-headline">VOCÊ<br>FOI<br>DESAFIADO.</p>
+          <div class="p-duel-vs-row">
+            <div class="p-duel-player challenger">
+              <p class="p-dp-name">João Duarte</p>
+              <p class="p-dp-rank">#41 · Rio de Janeiro</p>
+              <p class="p-dp-pts">892</p>
+            </div>
+            <div class="p-duel-vs-sep">VS</div>
+            <div class="p-duel-player">
+              <p class="p-dp-name">Felipe Ramos</p>
+              <p class="p-dp-rank">#47 · Rio de Janeiro</p>
+              <p class="p-dp-pts">847</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-duel-footer">
+          <p class="p-duel-arena">Arena SP · Amanhã 19h</p>
+          <div style="background:var(--blue); padding:6px 14px; border-radius:2px;">
+            <p style="font-size:8px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:white;">Aceitar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <div>
+      <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gray); margin-bottom:10px;">Story</p>
+      <div class="story-container">
+        <div class="story-header-bar">
+          <div class="sb f"></div>
+          <div class="sb f"></div>
+          <div class="sb" style="background:linear-gradient(90deg,var(--blue) 65%,rgba(255,255,255,0.2) 65%);"></div>
+          <div class="sb"></div>
+          <div class="sb"></div>
+        </div>
+        <div class="story-acc-row">
+          <div class="s-acc-icon"><p class="s-acc-logo">MUV</p></div>
+          <div>
+            <p class="s-acc-name">MUV</p>
+            <p style="font-size:7px; color:var(--gray);">agora mesmo</p>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="story-glow"></div>
+          <p class="story-big-num">50</p>
+          <p class="story-title">ACES<br>MARCADOS</p>
+          <p class="story-sub">Top 5% da comunidade</p>
+          <div class="story-badge">ACE MACHINE</div>
+        </div>
+        <div class="story-footer">
+          <p class="story-logo">MUV</p>
+          <p class="story-tag-label">Move · Track · Evolve</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- App phone mini -->
+    <div>
+      <p style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gray); margin-bottom:10px;">App · Home</p>
+      <div class="phone-mini">
+        <div class="phone-mini-notch"></div>
+        <div class="pm-screen">
+          <p class="pm-greeting">Boa tarde</p>
+          <p class="pm-name">Felipe<br>Ramos</p>
+          <p class="pm-rank">◆ Rank #47 · RJ</p>
+          <div class="pm-stats-row">
+            <div class="pm-stat">
+              <p class="pm-stat-num">847</p>
+              <p class="pm-stat-lbl">Pts</p>
+            </div>
+            <div class="pm-stat">
+              <p class="pm-stat-num">14h</p>
+              <p class="pm-stat-lbl">Quadra</p>
+            </div>
+            <div class="pm-stat">
+              <p class="pm-stat-num">11</p>
+              <p class="pm-stat-lbl">Wins</p>
+            </div>
+          </div>
+          <div class="pm-live">
+            <div class="pm-live-tag">
+              <div class="pm-live-dot"></div>
+              Ao Vivo
+            </div>
+            <div class="pm-score-row">
+              <div>
+                <p class="pm-player-name">FELIPE</p>
+                <p class="pm-player-score lead">5</p>
+              </div>
+              <p style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:16px; color:var(--gray);">S3</p>
+              <div>
+                <p class="pm-player-name">CARLOS</p>
+                <p class="pm-player-score">3</p>
+              </div>
+            </div>
+          </div>
+          <div class="pm-nav">
+            <div class="pm-nav-item active">
+              <div class="pm-nav-dot" style="background:var(--blue);"></div>
+              <p class="pm-nav-lbl" style="color:var(--blue-bright);">Home</p>
+            </div>
+            <div class="pm-nav-item">
+              <div class="pm-nav-dot"></div>
+              <p class="pm-nav-lbl">Duelo</p>
+            </div>
+            <div class="pm-nav-item">
+              <div class="pm-nav-dot"></div>
+              <p class="pm-nav-lbl">Rank</p>
+            </div>
+            <div class="pm-nav-item">
+              <div class="pm-nav-dot"></div>
+              <p class="pm-nav-lbl">Arena</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CLOSING ════════════════════════ -->
+<div class="closing">
+  <p class="closing-kicker">MUV · Direção A · Signal Blue</p>
+  <p class="closing-mark">MUV</p>
+  <p class="closing-tag">Move · Track · Evolve</p>
+</div>
+
+</body>
+</html>
